@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a reproducible UKB application defect.
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Do not attach secrets, personal data, private firmware, absolute machine paths, or unredacted test exports.
+  - type: input
+    id: version
+    attributes:
+      label: UKB version
+      placeholder: 0.0.1-alpha.1
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, CPU architecture, and .NET version.
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware revision
+      description: Use a non-sensitive public identifier, or state that no hardware was connected.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction steps
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true

@@ -1,0 +1,48 @@
+name: Hardware compatibility report
+description: Report a sanitized UKB hardware and platform validation result.
+title: "[Hardware]: "
+labels: [hardware]
+body:
+  - type: markdown
+    attributes:
+      value: Test without energetic devices first. Do not attach private firmware, credentials, personal data, absolute local paths, or unredacted test exports.
+  - type: input
+    id: version
+    attributes:
+      label: UKB version
+      placeholder: 0.0.1-alpha.1
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Operating system, CPU architecture, and .NET version.
+    validations:
+      required: true
+  - type: input
+    id: hardware
+    attributes:
+      label: Hardware revision
+      description: Use only a non-sensitive public identifier.
+    validations:
+      required: true
+  - type: dropdown
+    id: workflow
+    attributes:
+      label: Workflow tested
+      multiple: true
+      options:
+        - Serial connection
+        - SIT
+        - SUT
+        - Scenario playback
+        - Result export
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Sanitized result and observations
+    validations:
+      required: true

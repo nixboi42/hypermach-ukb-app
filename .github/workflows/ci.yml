@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet restore CrossPlatformUkb.sln
+      - run: dotnet build CrossPlatformUkb.sln --configuration Release --no-restore
+      - run: dotnet test CrossPlatformUkb.sln --configuration Release --no-build
+      - run: dotnet run --project src/Ukb.App/Ukb.App.csproj --configuration Release --no-build -- --smoke-test

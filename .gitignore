@@ -1,0 +1,34 @@
+# Build outputs
+**/bin/
+**/obj/
+artifacts/
+publish/
+TestResults/
+coverage/
+
+# IDE and user state
+.idea/
+.vscode/
+.vs/
+*.user
+*.suo
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+
+# Logs, local settings, and generated test data
+*.log
+logs/
+*.tmp
+*.temp
+*.local.json
+*.test-run.json
+
+# Signing and secrets
+*.p12
+*.pfx
+*.key
+*.pem
+*.cer
+*.mobileprovision

@@ -1,0 +1,14 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vm="using:Ukb.App.ViewModels" x:Class="Ukb.App.Views.HomeView" x:DataType="vm:HomeViewModel">
+ <ScrollViewer><StackPanel Spacing="22"><StackPanel Spacing="5"><TextBlock Text="Dashboard" Classes="page-title"/><TextBlock Text="Prepare and open an operational test workspace." Classes="secondary"/></StackPanel>
+  <Border Classes="surface"><Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="20" RowSpacing="16">
+   <StackPanel Spacing="6"><TextBlock Text="Test type" Classes="muted"/><ComboBox ItemsSource="{Binding TestTypes}" SelectedItem="{Binding TestType}"/></StackPanel>
+   <StackPanel Grid.Column="1" Spacing="6"><TextBlock Text="Resistance" Classes="muted"/><ComboBox ItemsSource="{Binding Resistances}" SelectedItem="{Binding Resistance}"/></StackPanel>
+   <Button Grid.Row="1" Grid.ColumnSpan="2" Classes="primary" Content="Open operational workspace" Command="{Binding StartCommand}"/>
+  </Grid></Border>
+  <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+   <Border Classes="metric"><StackPanel Spacing="5"><TextBlock Text="DEVICE" Classes="muted" FontSize="11"/><TextBlock Text="Configured in launcher" FontSize="17"/></StackPanel></Border>
+   <Border Grid.Column="1" Classes="metric"><StackPanel Spacing="5"><TextBlock Text="SELECTED TEST" Classes="muted" FontSize="11"/><TextBlock Text="{Binding TestType}" FontSize="20" FontWeight="SemiBold"/></StackPanel></Border>
+   <Border Grid.Column="2" Classes="metric"><StackPanel Spacing="5"><TextBlock Text="RESISTANCE" Classes="muted" FontSize="11"/><TextBlock Text="{Binding Resistance, StringFormat='{}{0} Ω'}" FontSize="20" FontWeight="SemiBold"/></StackPanel></Border>
+  </Grid>
+ </StackPanel></ScrollViewer>
+</UserControl>

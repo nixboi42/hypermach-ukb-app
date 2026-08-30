@@ -1,0 +1,13 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vm="using:Ukb.App.ViewModels" x:Class="Ukb.App.Views.LauncherView" x:DataType="vm:LauncherViewModel">
+ <ScrollViewer><Grid RowDefinitions="Auto,Auto" RowSpacing="24" MaxWidth="900" HorizontalAlignment="Center" VerticalAlignment="Center">
+  <StackPanel HorizontalAlignment="Center" Spacing="8"><TextBlock Text="Connect your UKB device" Classes="page-title" HorizontalAlignment="Center"/><TextBlock Text="Choose a serial port, verify the connection, then open a test workspace." Classes="secondary" TextWrapping="Wrap" TextAlignment="Center"/></StackPanel>
+  <Border Grid.Row="1" Classes="surface" MinWidth="680"><StackPanel Spacing="18">
+   <StackPanel Spacing="6"><TextBlock Text="Device / Serial Port" Classes="section-title"/><TextBlock Text="The connection check and test sessions use the firmware-defined 115200 baud protocol." Classes="muted" TextWrapping="Wrap"/></StackPanel>
+   <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10"><ComboBox ItemsSource="{Binding PortNames}" SelectedItem="{Binding SelectedPort}" PlaceholderText="Select a serial port"/><Button Grid.Column="1" Content="Refresh ports" Command="{Binding RefreshPortsCommand}"/></Grid>
+   <Border Background="{DynamicResource SurfaceElevatedBrush}" CornerRadius="6" Padding="14"><Grid ColumnDefinitions="Auto,*" ColumnSpacing="10"><Ellipse Width="10" Height="10" Fill="{DynamicResource SuccessBrush}" VerticalAlignment="Center"/><StackPanel Grid.Column="1"><TextBlock Text="Connection status" Classes="muted" FontSize="12"/><TextBlock Text="{Binding Status}" TextWrapping="Wrap"/></StackPanel></Grid></Border>
+   <Button Classes="primary" Content="Connect device" Command="{Binding ConnectCommand}" HorizontalAlignment="Stretch"/>
+   <Border Height="1" Background="{DynamicResource BorderBrush}"/>
+   <Grid ColumnDefinitions="*,*" ColumnSpacing="12"><Button Classes="primary" Content="Start SIT test" Command="{Binding StartSitCommand}"/><Button Grid.Column="1" Classes="primary" Content="Start SUT test" Command="{Binding StartSutCommand}"/></Grid>
+  </StackPanel></Border>
+ </Grid></ScrollViewer>
+</UserControl>

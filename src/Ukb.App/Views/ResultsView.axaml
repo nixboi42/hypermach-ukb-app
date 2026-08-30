@@ -1,0 +1,7 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vm="using:Ukb.App.ViewModels" x:Class="Ukb.App.Views.ResultsView" x:DataType="vm:ResultsViewModel">
+ <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="16"><StackPanel><TextBlock Text="Results" Classes="page-title"/><TextBlock Text="Search, replay, export, or manage saved test runs." Classes="secondary"/></StackPanel>
+  <Grid Grid.Row="1" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8"><TextBox PlaceholderText="Search team, date, SIT or SUT" Text="{Binding Filter}"/><Button Grid.Column="1" Content="Refresh" Command="{Binding RefreshCommand}"/><Button Grid.Column="2" Content="Import JSON" Command="{Binding ImportCommand}"/></Grid>
+  <Border Grid.Row="2" Classes="surface" Padding="0"><DataGrid ItemsSource="{Binding Results}" SelectedItem="{Binding Selected}" IsReadOnly="True" AutoGenerateColumns="True"/></Border>
+  <Grid Grid.Row="3" ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="8"><TextBlock Text="{Binding Status}" Classes="secondary" VerticalAlignment="Center" TextWrapping="Wrap"/><Button Grid.Column="1" Classes="primary" Content="Open / Replay" Command="{Binding OpenCommand}"/><Button Grid.Column="2" Content="Export XLSX" Command="{Binding ExportCommand}"/><Button Grid.Column="3" Classes="danger" Content="Delete result" Command="{Binding DeleteCommand}"/></Grid>
+ </Grid>
+</UserControl>

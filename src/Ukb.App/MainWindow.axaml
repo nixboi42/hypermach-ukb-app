@@ -1,0 +1,21 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vm="using:Ukb.App.ViewModels"
+        x:Class="Ukb.App.MainWindow" x:DataType="vm:ShellViewModel" Title="UKB" Width="1440" Height="900" MinWidth="1040" MinHeight="680">
+  <Grid ColumnDefinitions="224,*">
+    <Border Background="{DynamicResource SidebarBrush}" BorderBrush="{DynamicResource BorderBrush}" BorderThickness="0,0,1,0" Padding="18">
+      <Grid RowDefinitions="Auto,*,Auto">
+        <StackPanel Spacing="4" Margin="6,8,6,0"><TextBlock Text="UKB" FontSize="30" FontWeight="SemiBold"/><TextBlock Text="TEST SOFTWARE" Classes="muted" FontSize="12" LetterSpacing="1.5"/></StackPanel>
+        <StackPanel Grid.Row="1" Margin="0,38,0,0" Spacing="5">
+          <Button Classes.nav="True" Classes.active="{Binding IsHome}" Content="⌂  Home" Command="{Binding HomeCommand}"/>
+          <Button Classes.nav="True" Classes.active="{Binding IsSit}" Content="◈  SIT" Command="{Binding SitCommand}"/>
+          <Button Classes.nav="True" Classes.active="{Binding IsSut}" Content="◇  SUT" Command="{Binding SutCommand}"/>
+          <Button Classes.nav="True" Classes.active="{Binding IsResults}" Content="▤  Results" Command="{Binding ResultsCommand}"/>
+          <Button Classes.nav="True" Classes.active="{Binding IsTeams}" Content="♙  Teams" Command="{Binding TeamsCommand}"/>
+          <Button Classes.nav="True" Classes.active="{Binding IsSettings}" Content="⚙  Settings" Command="{Binding SettingsCommand}"/>
+          <Button Classes.nav="True" Classes.active="{Binding IsInfo}" Content="ⓘ  Info" Command="{Binding InfoCommand}"/>
+        </StackPanel>
+        <StackPanel Grid.Row="2" Spacing="4"><Border Height="1" Background="{DynamicResource BorderBrush}" Margin="0,0,0,10"/><TextBlock Text="Ground test workstation" Classes="muted" FontSize="12"/><TextBlock Text="Cross-platform · Avalonia" Classes="muted" FontSize="11"/></StackPanel>
+      </Grid>
+    </Border>
+    <ContentControl Grid.Column="1" Content="{Binding CurrentViewModel}" Margin="{StaticResource PagePadding}"/>
+  </Grid>
+</Window>

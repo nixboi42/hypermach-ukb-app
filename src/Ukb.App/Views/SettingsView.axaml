@@ -1,0 +1,10 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vm="using:Ukb.App.ViewModels" x:Class="Ukb.App.Views.SettingsView" x:DataType="vm:SettingsViewModel">
+ <ScrollViewer><StackPanel Spacing="20"><StackPanel><TextBlock Text="Settings" Classes="page-title"/><TextBlock Text="Connection preferences, SIT limits, and data tools." Classes="secondary"/></StackPanel>
+  <Border Classes="surface"><StackPanel Spacing="12"><TextBlock Text="Connection" Classes="section-title"/><TextBlock Text="Preferred serial port" Classes="muted"/><ComboBox ItemsSource="{Binding Ports}" SelectedItem="{Binding SelectedPort}"/></StackPanel></Border>
+  <Border Classes="surface"><StackPanel Spacing="12"><TextBlock Text="SIT limits" Classes="section-title"/><TextBlock Text="Altitude, pressure, acceleration, and angle minimum/maximum values." Classes="muted" TextWrapping="Wrap"/>
+   <ItemsControl ItemsSource="{Binding Limits}"><ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel><ItemsControl.ItemTemplate><DataTemplate x:DataType="vm:LimitSetting"><TextBox Width="150" Margin="0,0,8,8" Text="{Binding Value}"/></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+   <Button Classes="primary" Content="Save settings" Command="{Binding SaveCommand}" HorizontalAlignment="Left"/><TextBlock Text="{Binding Status}" Classes="secondary"/>
+  </StackPanel></Border>
+  <Border Classes="surface"><StackPanel Spacing="12"><TextBlock Text="Data" Classes="section-title"/><TextBlock Text="Import compatible settings, teams, results, and workbooks from an original UKB data directory. Source files are not changed." Classes="muted" TextWrapping="Wrap"/><Button Content="Import legacy data directory" Command="{Binding ImportLegacyCommand}" HorizontalAlignment="Left"/></StackPanel></Border>
+ </StackPanel></ScrollViewer>
+</UserControl>

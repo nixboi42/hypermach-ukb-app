@@ -1,0 +1,22 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Ukb.App.ViewModels"
+             xmlns:views="using:Ukb.App.Views"
+             x:Class="Ukb.App.App"
+             RequestedThemeVariant="Dark">
+  <Application.Styles>
+    <FluentTheme />
+    <StyleInclude Source="avares://Avalonia.Controls.DataGrid/Themes/Fluent.xaml" />
+    <StyleInclude Source="avares://Ukb.App/Styles/Theme.axaml" />
+  </Application.Styles>
+  <Application.DataTemplates>
+    <DataTemplate DataType="vm:LauncherViewModel"><views:LauncherView/></DataTemplate>
+    <DataTemplate DataType="vm:HomeViewModel"><views:HomeView/></DataTemplate>
+    <DataTemplate DataType="vm:SitSessionViewModel"><views:SitView/></DataTemplate>
+    <DataTemplate DataType="vm:SutSessionViewModel"><views:SutView/></DataTemplate>
+    <DataTemplate DataType="vm:ResultsViewModel"><views:ResultsView/></DataTemplate>
+    <DataTemplate DataType="vm:SettingsViewModel"><views:SettingsView/></DataTemplate>
+    <DataTemplate DataType="vm:TeamViewModel"><views:TeamsView/></DataTemplate>
+    <DataTemplate DataType="vm:InfoViewModel"><views:InfoView/></DataTemplate>
+  </Application.DataTemplates>
+</Application>

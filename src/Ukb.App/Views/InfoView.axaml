@@ -1,0 +1,7 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vm="using:Ukb.App.ViewModels" x:Class="Ukb.App.Views.InfoView" x:DataType="vm:InfoViewModel">
+ <Grid MaxWidth="760" HorizontalAlignment="Center" VerticalAlignment="Center"><Border Classes="surface" Padding="32"><StackPanel Spacing="18">
+  <StackPanel Spacing="5"><TextBlock Text="{Binding Title}" Classes="page-title"/><TextBlock Text="{Binding Description}" Classes="secondary" TextWrapping="Wrap"/></StackPanel>
+  <Border Height="1" Background="{DynamicResource BorderBrush}"/>
+  <Grid ColumnDefinitions="140,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="12"><TextBlock Text="Developer" Classes="muted"/><TextBlock Grid.Column="1" Text="{Binding Company}"/><TextBlock Grid.Row="1" Text="Version" Classes="muted"/><TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Version}"/><TextBlock Grid.Row="2" Text="Runtime" Classes="muted"/><TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Runtime}"/><TextBlock Grid.Row="3" Text="Interface" Classes="muted"/><TextBlock Grid.Row="3" Grid.Column="1" Text="English · Türkçe"/></Grid>
+ </StackPanel></Border></Grid>
+</UserControl>
