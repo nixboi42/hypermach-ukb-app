@@ -1,6 +1,6 @@
-# UKB
+# Hypermach UKB App
 
-UKB is a cross-platform desktop application for SIT and SUT ground testing. It provides serial-device control, live telemetry and pyrotechnic measurement views, scenario playback, team management, and result export.
+Hypermach UKB App is a cross-platform desktop application for SIT and SUT ground testing. It provides serial-device control, live telemetry and pyrotechnic measurement views, scenario playback, team management, and result export.
 
 ## Status
 
